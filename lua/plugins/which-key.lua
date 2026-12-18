@@ -25,6 +25,9 @@ return {{
             group = "jump",
             icon = "󰼁"
         }, {
+            "<leader>m",
+            group = "multicursor"
+        }, {
             "<leader>s",
             group = "search"
         }, {

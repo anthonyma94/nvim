@@ -7,11 +7,19 @@ return {{
         version = "^0.1"
     }},
     cmd = "Telescope",
-    keys = { -- Buffer picker
+    keys = { -- VSCode-style quick open (Ctrl+P)
     {
-        "<leader>,",
-        "<cmd>Telescope buffers show_all_buffers=true<cr>",
-        desc = "Switch buffer"
+        "<C-p>",
+        function()
+            require("telescope.builtin").find_files(require("telescope.themes").get_dropdown({
+                previewer = false,
+                layout_config = {
+                    width = 0.6,
+                    height = 12
+                }
+            }))
+        end,
+        desc = "Quick open file"
     }, -- File finder
     {
         "<leader><space>",

@@ -83,11 +83,13 @@ map("n", "<leader>`", "<cmd>e #<cr>", {
     desc = "Switch to other buffer"
 })
 
--- Terminal
+-- VSCode-style MRU buffer switcher
+local switcher = require("config.switcher")
+switcher.setup()
 map("n", "<leader>,", function()
-    vim.cmd("enew | terminal")
+    switcher.open()
 end, {
-    desc = "Terminal (new buffer)"
+    desc = "Switch buffer (MRU)"
 })
 
 -- Window splits
